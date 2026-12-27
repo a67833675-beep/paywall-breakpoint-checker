@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paywall Breakpoint Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #222; max-width: 520px; margin: 40px auto; padding: 20px; }
+    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 22px; margin-top: 0; color: #1a56db; }
+    label { display: block; margin-top: 14px; font-weight: bold; font-size: 14px; }
+    select, input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+    button { width: 100%; padding: 12px; margin-top: 20px; background: #1a56db; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #1444b0; }
+    #result { margin-top: 20px; padding: 14px; border-radius: 8px; display: none; font-size: 14px; line-height: 1.5; }
+    .high { background: #fde8e8; border-left: 4px solid #e02424; color: #9b1c1c; }
+    .medium { background: #fef3c7; border-left: 4px solid #d97706; color: #92400e; }
+    .low { background: #def7ec; border-left: 4px solid #057a55; color: #03543f; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Paywall Breakpoint Checker</h1>
+    <p style="font-size:13px; color:#555;">Check if a "free" student app might trap you with a surprise paywall right before you finish your work.</p>
+
+    <label>App Name (optional)</label>
+    <input type="text" id="appName" placeholder="e.g., Video Editor / PDF Tool">
+
+    <label>Does it add a watermark on free exports?</label>
+    <select id="watermark">
+      <option value="2">Yes, big watermark</option>
+      <option value="1">Only on some features</option>
+      <option value="0">No watermark</option>
+    </select>
+
+    <label>Can you download/export your final file for free?</label>
+    <select id="exportFree">
+      <option value="3">No, export is locked (Paywall)</option>
+      <option value="1">Only low quality / limited times</option>
+      <option value="0">Yes, full free export</option>
+    </select>
+
+    <label>Does it ask for card details during signup?</label>
+    <select id="cardReq">
+      <option value="2">Yes, card required for "free trial"</option>
+      <option value="0">No card required</option>
+    </select>
+
+    <button onclick="checkApp()">Check Breakpoint Risk</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function checkApp() {
+      const name = document.getElementById('appName').value.trim() || 'This app';
+      const score = Number(document.getElementById('watermark').value) +
+                    Number(document.getElementById('exportFree').value) +
+                    Number(document.getElementById('cardReq').value);
+      const res = document.getElementById('result');
+      res.style.display = 'block';
+
+      if (score >= 5) {
+        res.className = 'high';
+        res.innerHTML = `<strong>High Risk (${score}/7):</strong> ${name} likely has a surprise finishing-line paywall. Students should avoid investing hours here without testing export first.`;
+      } else if (score >= 2) {
+        res.className = 'medium';
+        res.innerHTML = `<strong>Medium Risk (${score}/7):</strong> ${name} has partial limits. Check exact export/watermark rules before starting an urgent assignment.`;
+      } else {
+        res.className = 'low';
+        res.innerHTML = `<strong>Low Risk (${score}/7):</strong> ${name} looks genuinely student-friendly with clear value boundaries!`;
+      }
+    }
+  </script>
+</body>
+</html>
